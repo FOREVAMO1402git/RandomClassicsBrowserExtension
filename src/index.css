@@ -1,0 +1,19 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-background: #171817;
+  --color-surface: #222522;
+  --color-accent: #c6a66b;
+  --color-light-accent: hsl(39, 44%, 80%);
+  --color-letters: #f1ebdd;
+  --color-muted: #85877f;
+  --font-playfair: "Playfair Display", serif;
+  --font-inter: "Inter", sans-serif;
+}
+
+/* todo: remove this style block. It is for visual aid during development */
+html {
+  background-color: black;
+  color: #d1d5db
+}

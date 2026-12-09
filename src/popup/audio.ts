@@ -1,0 +1,17 @@
+import type {
+  PlaybackCommand,
+  PlaybackResponse,
+} from "../shared/playbackTypes";
+
+export const sendPlaybackCommand = (
+  message: PlaybackCommand
+): Promise<PlaybackResponse> => {
+  if (!chrome?.runtime?.sendMessage) {
+    return Promise.resolve({
+      status: "error",
+      error:
+        "Not in extension context. Function must be called within the extension context.",
+    } as PlaybackResponse);
+  }
+  return chrome.runtime.sendMessage(message);
+};

@@ -1,0 +1,16 @@
+{
+	"manifest_version": 3,
+	"name": "Random Classics",
+	"version": "1.0",
+	"description": "Discover and listen to random classical music while browsing.",
+	"action": {
+		"default_popup": "index.html",
+		"default_icon": "icons/therese.png",
+		"default_title": "Random Classics"
+	},
+	"permissions": ["offscreen"],
+	"background": {
+		"service_worker": "background.js",
+		"type": "module"
+	}
+}
