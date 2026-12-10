@@ -1,8 +1,3 @@
-import type {
-  PlaybackCommand,
-  PlaybackResponse,
-} from "../shared/playbackTypes";
-
 const OFFSCREEN_URL = "src/offscreen/audio.html";
 
 let creating: Promise<void> | null = null;
@@ -27,29 +22,18 @@ const checkForOffscreenDocument = async () => {
   return creating;
 };
 
-chrome.runtime.onMessage.addListener(
-  (message: PlaybackCommand & { _target?: string }, _sender, sendResponse) => {
-    if (message._target === "RANDOM_CLASSICS_OFFSCREEN_DOCUMENT") return false;
+chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+  if (message._target === "RANDOM_CLASSICS_OFFSCREEN_DOCUMENT") return false;
 
-    const handleMessages = async (): Promise<PlaybackResponse> => {
-      try {
-        await checkForOffscreenDocument();
-        return await chrome.runtime.sendMessage({
+  checkForOffscreenDocument()
+    .then(async () => {
+      await chrome.runtime
+        .sendMessage({
           ...message,
-        });
-      } catch (error) {
-        return {
-          status: "error",
-          error:
-            error instanceof Error
-              ? error.message
-              : "Playback request failed with an unknown error.",
-        };
-      }
-    };
-
-    handleMessages().then(sendResponse);
-
-    return true;
-  }
-);
+        })
+        .then(sendResponse);
+    })
+    .catch(error => {
+      console.error("Error sending message:", error);
+    });
+});

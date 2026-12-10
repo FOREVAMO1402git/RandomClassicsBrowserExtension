@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import PlaybackControls from './PlaybackControls';
 import SongInfo from './SongInfo';
 import songList from '../../assets/data/songList.json';
-import { sendPlaybackCommand } from '../../popup/audio';
+import { sendPlaybackCommand } from "../../popup/oldAudio";
 import { usePlaybackState } from '../../hooks/usePlaybackState';
 
 const OldPlayer = () => {
